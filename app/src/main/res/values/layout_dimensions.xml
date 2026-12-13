@@ -1,0 +1,7 @@
+<resources>
+    <dimen name="form_max_width">560dp</dimen>
+    <dimen name="event_max_width">1040dp</dimen>
+    <dimen name="event_content_max_width">960dp</dimen>
+    <dimen name="column_spacing">24dp</dimen>
+    <bool name="use_two_columns">false</bool>
+</resources>

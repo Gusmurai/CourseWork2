@@ -1,0 +1,29 @@
+<resources>
+    <style name="Base.Theme.EventPlanner" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#1C5C50</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#CBE8DC</item>
+        <item name="colorOnPrimaryContainer">#12352D</item>
+        <item name="colorSecondary">#A84F36</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#F8E2D7</item>
+        <item name="colorOnSecondaryContainer">#572718</item>
+        <item name="colorSurface">#F7F6F2</item>
+        <item name="colorSurfaceContainerLow">#FFFDFA</item>
+        <item name="colorSurfaceContainer">#EFEEE8</item>
+        <item name="colorSurfaceContainerHigh">#E9E9E1</item>
+        <item name="colorSurfaceVariant">#DCE7DF</item>
+        <item name="colorOnSurface">#202B2A</item>
+        <item name="colorOnSurfaceVariant">#4D5C57</item>
+        <item name="colorOutline">#718179</item>
+        <item name="colorOutlineVariant">#D5DDD6</item>
+        <item name="android:windowBackground">#F7F6F2</item>
+        <item name="android:colorAccent">?attr/colorPrimary</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.EventPlanner" parent="Base.Theme.EventPlanner" />
+</resources>

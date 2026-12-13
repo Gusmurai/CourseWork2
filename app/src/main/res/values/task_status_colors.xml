@@ -1,0 +1,6 @@
+<resources>
+    <color name="task_available">#FBE0E9</color>
+    <color name="task_booked">#FBE3CE</color>
+    <color name="task_completed">#FCF1C5</color>
+    <color name="task_verified">#DDF0DF</color>
+</resources>

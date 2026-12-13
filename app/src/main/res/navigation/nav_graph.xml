@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="ru.kafpin.eventplanner.ui.auth.LoginFragment"
+        android:label="@string/auth_sign_in"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_eventListFragment"
+            app:destination="@id/eventListFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_adminFragment"
+            app:destination="@id/adminFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="ru.kafpin.eventplanner.ui.auth.RegisterFragment"
+        android:label="@string/auth_register"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_registerFragment_to_eventListFragment"
+            app:destination="@id/eventListFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/eventListFragment"
+        android:name="ru.kafpin.eventplanner.ui.events.EventListFragment"
+        android:label="Мои мероприятия"
+        tools:layout="@layout/fragment_event_list">
+        <action
+            android:id="@+id/action_eventListFragment_to_createEventFragment"
+            app:destination="@id/createEventFragment" />
+        <action
+            android:id="@+id/action_eventListFragment_to_eventDetailFragment"
+            app:destination="@id/eventDetailFragment" />
+        <action
+            android:id="@+id/action_eventListFragment_to_adminFragment"
+            app:destination="@id/adminFragment"
+            app:popUpTo="@id/eventListFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_eventListFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_eventListFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/eventListFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="ru.kafpin.eventplanner.ui.profile.ProfileFragment"
+        android:label="@string/profile_title"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_friendsFragment"
+            app:destination="@id/friendsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/notificationInboxFragment"
+        android:name="ru.kafpin.eventplanner.ui.notifications.NotificationInboxFragment"
+        android:label="@string/notifications_title"
+        tools:layout="@layout/fragment_notification_inbox" />
+
+    <fragment
+        android:id="@+id/friendsFragment"
+        android:name="ru.kafpin.eventplanner.ui.profile.FriendsFragment"
+        android:label="@string/friends_title"
+        tools:layout="@layout/fragment_friends" />
+
+    <fragment
+        android:id="@+id/adminFragment"
+        android:name="ru.kafpin.eventplanner.ui.admin.AdminFragment"
+        android:label="@string/admin_title"
+        tools:layout="@layout/fragment_admin">
+        <action
+            android:id="@+id/action_adminFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/adminFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/templatesFragment"
+        android:name="ru.kafpin.eventplanner.ui.events.TemplatesFragment"
+        android:label="@string/templates_title"
+        tools:layout="@layout/fragment_templates" />
+
+    <fragment
+        android:id="@+id/createEventFragment"
+        android:name="ru.kafpin.eventplanner.ui.events.CreateEventFragment"
+        android:label="@string/create_title"
+        tools:layout="@layout/fragment_create_event" />
+
+    <fragment
+        android:id="@+id/eventDetailFragment"
+        android:name="ru.kafpin.eventplanner.ui.events.detail.EventDetailFragment"
+        android:label="Событие"
+        tools:layout="@layout/fragment_event_detail">
+        <argument
+            android:name="eventId"
+            app:argType="long" />
+        <argument
+            android:name="eventTitle"
+            app:argType="string" />
+        <argument
+            android:name="memberRole"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="archived"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="eventStatus"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="finalDate"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="finalLocation"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_eventDetailFragment_to_inviteEventFragment"
+            app:destination="@id/inviteEventFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/inviteEventFragment"
+        android:name="ru.kafpin.eventplanner.ui.events.InviteEventFragment"
+        android:label="@string/events_invite_title"
+        tools:layout="@layout/fragment_invite_event">
+        <argument
+            android:name="eventId"
+            app:argType="long" />
+    </fragment>
+
+</navigation>

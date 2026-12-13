@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/compact_event_details"
+        android:title="@string/event_full_details"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/compact_event_members"
+        android:title="@string/members_title"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/compact_event_invite"
+        android:title="@string/events_invite"
+        android:visible="false"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/event_save_template"
+        android:title="@string/template_save"
+        android:visible="false"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/event_edit_schedule"
+        android:title="@string/manage_reschedule"
+        android:visible="false"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/compact_event_manage"
+        android:title="@string/manage_title"
+        android:visible="false"
+        app:showAsAction="never" />
+</menu>
