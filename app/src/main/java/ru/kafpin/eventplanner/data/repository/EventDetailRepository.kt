@@ -22,6 +22,9 @@ class EventDetailRepository private constructor(
     suspend fun bookTask(taskId: Long, quantity: BigDecimal) =
         taskApi.bookTask(taskId, BookTaskRequestDto(quantity)).checkStatus()
 
+    suspend fun assignTask(taskId: Long, assigneeId: Long, quantity: BigDecimal) =
+        taskApi.assignTask(taskId, AssignTaskRequestDto(assigneeId, quantity)).checkStatus()
+
     suspend fun createTask(eventId: Long, request: CreateTaskRequestDto) =
         taskApi.createTask(eventId, request).checkStatus()
 

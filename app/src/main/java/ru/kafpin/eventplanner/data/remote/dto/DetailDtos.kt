@@ -37,6 +37,11 @@ data class BookTaskRequestDto(
     @SerializedName("allocatedQuantity") val allocatedQuantity: BigDecimal
 )
 
+data class AssignTaskRequestDto(
+    @SerializedName("assigneeId") val assigneeId: Long,
+    @SerializedName("allocatedQuantity") val allocatedQuantity: BigDecimal
+)
+
 data class CompleteTaskRequestDto(
     @SerializedName("actualExpense") val actualExpense: BigDecimal?
 )

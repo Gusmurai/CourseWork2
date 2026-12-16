@@ -37,6 +37,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import ru.kafpin.eventplanner.R
 import ru.kafpin.eventplanner.data.remote.dto.CreateTaskRequestDto
+import ru.kafpin.eventplanner.data.remote.dto.EventMemberDto
 import ru.kafpin.eventplanner.data.remote.dto.TaskAssignmentDto
 import ru.kafpin.eventplanner.data.remote.dto.TaskResponseDto
 import ru.kafpin.eventplanner.data.repository.EventDetailRepository
@@ -72,7 +73,7 @@ class EventTasksFragment : Fragment(R.layout.fragment_event_tasks) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentEventTasksBinding.bind(view)
         selectedCategory = savedInstanceState?.getString("taskCategoryFilter") ?: selectedCategory
-        val adapter = TaskAdapter(!archived, staff, ::book, ::review, ::showAssignments, ::manageTask)
+        val adapter = TaskAdapter(!archived, staff, ::book, ::assign, ::review, ::showAssignments, ::manageTask)
         val bookingsAdapter = BookingAdapter { task, assignment ->
             assignmentActions(task, assignment, bookingLabel(task, assignment))
         }
@@ -152,7 +153,12 @@ class EventTasksFragment : Fragment(R.layout.fragment_event_tasks) {
                 }
             }
         }
-        if (!bookingsOnly || viewModel.state.value.tasks.isEmpty()) viewModel.reload()
+        if (!bookingsOnly) viewModel.reload()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (bookingsOnly && !viewModel.state.value.saving) viewModel.reload()
     }
 
     private fun manageTask(task: TaskResponseDto) {
@@ -253,21 +259,57 @@ class EventTasksFragment : Fragment(R.layout.fragment_event_tasks) {
 
     private fun book(task: TaskResponseDto) {
         if (!canEdit()) return
+        openAllocationForm(task)
+    }
+
+    private fun assign(task: TaskResponseDto) {
+        if (!canEdit() || !staff || loadingForm) return
+        loadingForm = true
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val error = eventRequest {
+                    val members = detailsViewModel.getMembers()
+                    if (members.isEmpty()) {
+                        message(getString(R.string.manage_no_members))
+                    } else if (canEdit() && staff) {
+                        openAllocationForm(task, members)
+                    }
+                }
+                if (error != null) message(messageFor(error))
+            } finally {
+                loadingForm = false
+            }
+        }
+    }
+
+    private fun openAllocationForm(task: TaskResponseDto, members: List<EventMemberDto> = emptyList()) {
         val form = formColumn()
+        val assignee = members.takeIf { it.isNotEmpty() }?.let {
+            val names = listOf(getString(R.string.tasks_choose_assignee)) + it.map(EventMemberDto::fullName)
+            form.selector(R.string.tasks_assignee, names)
+        }
         val whole = task.unitShortName.isPieceUnit()
         val field = form.field(R.string.tasks_quantity, numeric = true)
         if (whole) field.editText?.inputType = InputType.TYPE_CLASS_NUMBER
-        editor(R.string.tasks_book, form, getString(
+        val title = if (assignee == null) R.string.tasks_book else R.string.tasks_assign
+        editor(title, form, getString(
             R.string.tasks_available, task.title, task.remainingQuantity.display(), task.unitShortName
         )) { current ->
+            val selected = assignee?.let { members.getOrNull(it.selectedItemPosition - 1) }
             val amount = taskDecimal(field.value())
-            if (whole && amount != null && amount.stripTrailingZeros().scale() > 0) {
+            if (assignee != null && selected == null) {
+                assignee.performClick()
+            } else if (whole && amount != null && amount.stripTrailingZeros().scale() > 0) {
                 field.error = getString(R.string.tasks_whole_pieces)
             } else if (amount == null || amount.signum() <= 0 || amount > task.remainingQuantity) {
                 field.error = getString(R.string.tasks_limit, task.remainingQuantity.display())
             } else {
                 current.dismiss()
-                submit(R.string.tasks_booked) { bookTask(task.taskId, amount) }
+                if (selected == null) {
+                    submit(R.string.tasks_booked) { bookTask(task.taskId, amount) }
+                } else if (staff) {
+                    submit(R.string.tasks_assigned) { assignTask(task.taskId, selected.userId, amount) }
+                }
             }
         }
     }

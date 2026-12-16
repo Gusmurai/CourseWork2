@@ -68,6 +68,14 @@
             android:text="@string/tasks_book"
             android:visibility="gone" />
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAssign"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:text="@string/tasks_assign"
+            android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_manage_task"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"

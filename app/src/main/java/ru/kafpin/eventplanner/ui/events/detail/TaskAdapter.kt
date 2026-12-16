@@ -16,6 +16,7 @@ class TaskAdapter(
     private var canEdit: Boolean,
     private var staff: Boolean,
     private val book: (TaskResponseDto) -> Unit,
+    private val assign: (TaskResponseDto) -> Unit,
     private val review: (TaskResponseDto) -> Unit,
     private val showAssignments: (TaskResponseDto) -> Unit,
     private val manage: (TaskResponseDto) -> Unit
@@ -56,8 +57,11 @@ class TaskAdapter(
                 task.unitShortName
             ) else context.getString(R.string.tasks_required, task.requiredQuantity.display(), task.unitShortName)
             val minimum = if (task.unitShortName.isPieceUnit()) BigDecimal.ONE else BigDecimal("0.01")
-            binding.btnBook.isVisible = canEdit && approved && task.remainingQuantity >= minimum
+            val canAllocate = canEdit && approved && task.remainingQuantity >= minimum
+            binding.btnBook.isVisible = canAllocate
             binding.btnBook.setOnClickListener { book(task) }
+            binding.btnAssign.isVisible = canAllocate && staff
+            binding.btnAssign.setOnClickListener { assign(task) }
             binding.btnManageTask.isVisible = canEdit && task.editable
             binding.btnManageTask.setOnClickListener { manage(task) }
             binding.btnReview.isVisible = canEdit && staff && task.status == "PENDING"

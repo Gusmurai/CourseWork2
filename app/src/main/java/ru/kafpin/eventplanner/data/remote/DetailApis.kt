@@ -27,6 +27,12 @@ interface TaskApi {
         @Body request: BookTaskRequestDto
     ): Response<Unit>
 
+    @POST("api/tasks/{taskId}/assign")
+    suspend fun assignTask(
+        @Path("taskId") taskId: Long,
+        @Body request: AssignTaskRequestDto
+    ): Response<Unit>
+
     @PUT("api/assignments/{assignmentId}/complete")
     suspend fun completeAssignment(
         @Path("assignmentId") assignmentId: Long,

@@ -23,6 +23,10 @@
     <string name="tasks_available">%1$s\nДоступно %2$s %3$s</string>
     <string name="tasks_limit">Введите количество от 0,01 до %1$s</string>
     <string name="tasks_book">Взять долю</string>
+    <string name="tasks_assign">Назначить исполнителя</string>
+    <string name="tasks_assignee">Исполнитель</string>
+    <string name="tasks_choose_assignee">Выберите исполнителя</string>
+    <string name="tasks_assigned">Доля назначена исполнителю</string>
     <string name="tasks_review">Рассмотреть</string>
     <string name="tasks_approve">Одобрить</string>
     <string name="tasks_reject">Отклонить</string>

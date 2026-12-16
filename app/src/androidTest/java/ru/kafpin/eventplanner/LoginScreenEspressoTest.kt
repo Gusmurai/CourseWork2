@@ -21,7 +21,7 @@ class LoginScreenEspressoTest {
         ActivityScenario.launch(MainActivity::class.java)
 
         // Проверка: отображаются ли заголовок, поле почты, пароля и кнопка входа
-        onView(withId(R.id.tvTitle)).check(matches(isDisplayed()))
+        onView(withText(R.string.auth_sign_in)).check(matches(isDisplayed()))
         onView(withId(R.id.tilEmail)).check(matches(isDisplayed()))
         onView(withId(R.id.tilPassword)).check(matches(isDisplayed()))
         onView(withId(R.id.btnLogin)).check(matches(isDisplayed()))
