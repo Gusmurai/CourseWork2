@@ -14,6 +14,10 @@ import ru.kafpin.eventplanner.data.remote.ApiClient
 import ru.kafpin.eventplanner.data.remote.dto.AuthResponseDto
 import ru.kafpin.eventplanner.data.repository.AuthRepository
 
+private val registrationPhonePattern = Regex(
+    """(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)\+?(?:[0-9]+[ -]?)?(?:\([0-9]+\)[ -]?)?[0-9](?:[ -]?[0-9])*"""
+)
+
 /**
  * Состояние экрана авторизации (UI State).
  */
@@ -70,9 +74,15 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
             return
         }
 
+        val normalizedPhone = phone?.trim()?.takeIf { it.isNotEmpty() }
+        if (normalizedPhone != null && (normalizedPhone.length > 20 || !registrationPhonePattern.matches(normalizedPhone))) {
+            _authState.value = AuthState.Error("Некорректный номер телефона. Пример: +7 (999) 123-45-67")
+            return
+        }
+
         _authState.value = AuthState.Loading
         viewModelScope.launch {
-            val result = repository.register(email.trim(), pass, firstName.trim(), lastName.trim(), phone?.trim())
+            val result = repository.register(email.trim(), pass, firstName.trim(), lastName.trim(), normalizedPhone)
             result.onSuccess { _authState.value = AuthState.Success(it) }
             result.onFailure { _authState.value = AuthState.Error(it.message ?: "Ошибка регистрации") }
         }
